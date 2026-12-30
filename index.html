@@ -314,10 +314,10 @@
 
   /* couple login (home page) */
   .couple-btn{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;
-    display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:999px;cursor:pointer;
+    display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;
     border:1px solid rgba(233,160,79,.45);background:rgba(4,14,16,.55);backdrop-filter:blur(6px);color:var(--gold-soft);
     font:600 12px/1 var(--title);letter-spacing:.14em;opacity:0;animation:fadeIn .8s ease 3.8s forwards}
-  .couple-btn svg{width:15px;height:15px}
+  .couple-btn svg{width:18px;height:18px}
   .couple-btn:hover{border-color:var(--gold);color:#fff3dc}
   .couple-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
   .home.s1 .couple-btn{opacity:0!important;pointer-events:none;transition:opacity .4s}
@@ -467,9 +467,8 @@
       <span style="--t:0s;--x:-60px">♥</span><span style="--t:.2s;--x:40px">♥</span><span style="--t:.4s;--x:-20px">♥</span>
       <span style="--t:.6s;--x:70px">♥</span><span style="--t:.8s;--x:-90px">♥</span><span style="--t:1s;--x:10px">♥</span>
     </div>
-    <button class="couple-btn" id="coupleBtn" type="button" aria-haspopup="dialog">
+    <button class="couple-btn" id="coupleBtn" type="button" aria-haspopup="dialog" aria-label="Couple login">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      COUPLE LOGIN
     </button>
   </section>
 
