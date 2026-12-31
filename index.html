@@ -472,6 +472,17 @@
   ::selection{background:rgba(184,144,79,.35)}
   @media (max-width:899px){ .celebration .tl-dot{box-shadow:0 0 0 5px var(--paper)} }
 
+  /* opening of the story: ink and cream only, no photo */
+  .hero{background:radial-gradient(ellipse 70% 60% at 50% 45%,#16252a,var(--ink) 70%)}
+  .hero::after{content:"";position:absolute;inset:clamp(12px,2.2vw,30px);border:1px solid rgba(184,144,79,.45);pointer-events:none}
+  .hero-orn{color:var(--gold);margin-bottom:1.6rem}
+  .ornament{color:var(--gold)}
+  .hero .kick,.hero-date,.names i{color:var(--gold-soft)}
+  .names{color:var(--paper);text-shadow:none}
+  .hero-line{color:#d9d1c3;text-shadow:none}
+  .hero-date span{color:rgba(184,144,79,.7)}
+  .cue{color:var(--paper)}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
     .rv,.split .w > span,.c .ph{opacity:1;transform:none;clip-path:none}
@@ -541,11 +552,8 @@
 
   <!-- ===================== 1. THE BEGINNING ===================== -->
   <section class="s hero" id="beginning" aria-label="The beginning">
-    <div class="hero-bg" data-speed="0.28">
-      <img class="on" src="img/IMG_8814.jpg" alt="" style="object-position:24% 50%">
-      <img src="img/IMG_8810.jpg" alt="" style="object-position:62% 50%" loading="lazy">
-    </div>
     <div class="hero-in">
+      <svg class="ornament hero-orn rv" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h44M76 12h44" stroke="currentColor" stroke-width=".8"/><path d="M60 2c4 5 4 15 0 20c-4-5-4-15 0-20z M50 12c5-4 15-4 20 0c-5 4-15 4-20 0z" fill="none" stroke="currentColor" stroke-width=".9"/></svg>
       <p class="kick rv">Together with their families</p>
       <h1 class="names rv" style="--d:.2s">Santhosh <i class="amp">&amp;</i> Jeniffer</h1>
       <p class="hero-line split" style="--d:.55s">invite you into the story of their love, and to the day it becomes forever</p>
@@ -624,7 +632,7 @@
   <!-- ===================== 4. THE WEDDING INVITATION ===================== -->
   <section class="s invitation" id="invitation" aria-label="The wedding invitation">
     <div class="inv">
-      <svg class="ornament rv" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h44M76 12h44" stroke="#c9812f" stroke-width=".8"/><path d="M60 2c4 5 4 15 0 20c-4-5-4-15 0-20z M50 12c5-4 15-4 20 0c-5 4-15 4-20 0z" fill="none" stroke="#c9812f" stroke-width=".9"/></svg>
+      <svg class="ornament rv" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h44M76 12h44" stroke="currentColor" stroke-width=".8"/><path d="M60 2c4 5 4 15 0 20c-4-5-4-15 0-20z M50 12c5-4 15-4 20 0c-5 4-15 4-20 0z" fill="none" stroke="currentColor" stroke-width=".9"/></svg>
       <p class="inv-lead rv" style="--d:.1s">With the blessings of our families,<br>we joyfully invite you to celebrate the wedding of</p>
       <h2 class="inv-names rv" style="--d:.25s">Santhosh <span class="amp">&amp;</span> Jeniffer</h2>
       <div class="inv-date rv" style="--d:.4s" aria-label="Wednesday, 20 January 2027">
@@ -872,7 +880,7 @@
   const slideshow = (() => {
     const imgs = $$('.hero-bg img'); let i = 0, timer = 0;
     return {
-      start(){ if (reduce || timer) return; timer = setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 6500); },
+      start(){ if (reduce || timer || imgs.length < 2) return; timer = setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 6500); },
       stop(){ clearInterval(timer); timer = 0; imgs.forEach((im, k) => im.classList.toggle('on', k === 0)); i = 0; }
     };
   })();
