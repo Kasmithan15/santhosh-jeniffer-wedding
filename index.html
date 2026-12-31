@@ -299,10 +299,13 @@
   .nav-btn.primary:hover{background:var(--gold-soft)}
   .nav-btn:disabled{opacity:.28;cursor:default;background:transparent;color:var(--cream)}
   .nav-btn svg{width:14px;height:14px}
+  .nav-btn.home-btn{padding:0;width:42px;color:var(--gold-soft);border-right:1px solid rgba(233,160,79,.25);border-radius:999px 0 0 999px;margin-right:2px}
+  .nav-btn.home-btn svg{width:18px;height:18px}
   .pager{display:flex;gap:2px;padding:0 4px}
   .pager button{width:16px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
   .pager button::after{content:"";width:6px;height:6px;border-radius:3px;background:rgba(246,236,220,.35);transition:width .35s ease,background .35s ease}
   .pager button.on::after{width:16px;background:var(--gold)}
+  @media (max-width:380px){ .pager{gap:0;padding:0 2px} .pager button{width:15px} .book-nav{gap:5px} }
   .page-label{position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);transform:translateX(-50%);z-index:30;font-family:var(--title);font-size:10px;letter-spacing:.38em;color:var(--gold-soft);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
 
   /* music */
@@ -734,6 +737,7 @@
 
     <div class="page-label" id="pageLabel" aria-hidden="true"></div>
     <nav class="book-nav" aria-label="Story pages">
+      <button class="nav-btn home-btn" id="homeBtn" aria-label="Back to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button class="nav-btn" id="prev" aria-label="Previous page"><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">PREV</span></button>
       <div class="pager" id="pager"></div>
       <button class="nav-btn primary" id="next" aria-label="Next page"><span class="lbl">NEXT</span><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -982,6 +986,7 @@
       else { bar.style.animationPlayState = ''; run(Math.max(left, 1500)); }
     });
     return { start(){ on = true; run(dwellFor(pages[cur])); }, schedule(){ run(dwellFor(pages[cur])); },
+             stop(){ on = false; clearTimeout(timer); bar.classList.remove('run'); },
              later(ms){ if (on) run(Object.assign(new Number(ms), { force: true })); } };
   })();
 
@@ -1125,6 +1130,26 @@
     });
   }
 
+  /* back to the home page: the car arrives again and the envelope can be opened again.
+     The music keeps playing and scratched tickets stay revealed. */
+  function goHome(){
+    if (!opened || busy) return;
+    autoTurn.stop();
+    home.classList.remove('s1', 's2', 's3');
+    home.classList.add('leave');
+    home.style.display = '';               // shown again, so the arrival animations start over
+    void home.offsetWidth;
+    home.classList.remove('leave');        // fade in over the book
+    envelope.focus({ preventScroll: true });
+    setTimeout(() => {
+      book.classList.remove('show');
+      book.setAttribute('aria-hidden', 'true');
+      pages.forEach(p => { p.classList.remove('active', 'in'); p.getAnimations().forEach(a => a.cancel()); p.style.zIndex = ''; });
+      cur = 0; paintNav();
+      opened = false;
+    }, reduce ? 0 : 1150);
+  }
+  $('#homeBtn').addEventListener('click', goHome);
   prevBtn.addEventListener('click', () => go(cur - 1));
   nextBtn.addEventListener('click', () => go(cur + 1));
   book.addEventListener('click', e => {
