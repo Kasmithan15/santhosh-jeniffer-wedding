@@ -290,10 +290,6 @@
   .c-q p span{color:var(--gold-soft)}
   .c-c{grid-column:6/9}.c-c .ph{aspect-ratio:2/3}
   .c-d{grid-column:10/13;margin-top:clamp(40px,9vw,150px)}.c-d .ph{aspect-ratio:2/3}
-  .c-e{grid-column:2/9;margin-top:clamp(20px,4vw,60px)}.c-e .ph{aspect-ratio:3/2}
-  .c-f{grid-column:9/12;margin-top:clamp(80px,14vw,230px)}.c-f .ph{aspect-ratio:2/3}
-  .c-g{grid-column:3/6;margin-top:clamp(10px,2vw,30px)}.c-g .ph{aspect-ratio:2/3}
-  .c-h{grid-column:7/11;margin-top:clamp(50px,8vw,130px)}.c-h .ph{aspect-ratio:4/5}
 
   /* =========================================================
      4. THE WEDDING INVITATION: printed card on paper
@@ -383,13 +379,7 @@
   .fin-sign b{font-weight:600;color:var(--gold-soft)}
   .fin-date{font-family:var(--title);letter-spacing:.34em;color:var(--gold-soft);font-size:clamp(12px,.35vw + 10px,15px);margin:.9rem 0 0;padding-left:.34em}
 
-  /* the couple's car drives off along the last strip of road */
-  .road{position:relative;background:var(--ink);padding:0 0 max(34px,env(safe-area-inset-bottom));text-align:center}
-  .lane{position:relative;height:118px;overflow:hidden;background:linear-gradient(180deg,#0c1c1f,#0f2326 50%,#0c1c1f);border-top:1px solid rgba(243,194,127,.12);border-bottom:1px solid rgba(243,194,127,.12)}
-  .lane::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(243,194,127,.55) 0 26px,transparent 26px 56px)}
-  .drive{position:absolute;top:50%;left:0;width:76px;height:auto;transform:translate(-160px,-50%) rotate(-90deg);filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
-  .lane.in .drive{animation:driveOff 7s cubic-bezier(.45,0,.35,1) .3s forwards}
-  @keyframes driveOff{to{transform:translate(calc(100vw + 160px),-50%) rotate(-90deg)}}
+  .road{position:relative;background:var(--ink);padding:clamp(20px,4vh,40px) 0 max(34px,env(safe-area-inset-bottom));text-align:center}
   .again{margin-top:28px;min-height:44px;padding:0 1.6em;border-radius:999px;border:1px solid rgba(243,194,127,.4);background:transparent;cursor:pointer;color:var(--gold-soft);font-family:var(--title);font-size:11px;letter-spacing:.28em;transition:border-color .3s,color .3s}
   .again:hover{border-color:var(--gold-soft);color:#fff}
 
@@ -417,11 +407,7 @@
     .c-q{grid-column:1/7;padding:28px 4px 10px}
     .c-c{grid-column:1/4}
     .c-d{grid-column:4/7;margin-top:22%}
-    .c-e{grid-column:1/7;margin-top:0}
-    .c-f{grid-column:1/4;margin-top:0}
-    .c-g{grid-column:4/7;margin-top:30%}
-    .c-h{grid-column:2/7;margin-top:0}
-    .c-b .ph{aspect-ratio:4/5}
+            .c-b .ph{aspect-ratio:4/5}
 
     .inv-date{gap:12px}
     .inv-date span{min-width:0;flex:1;letter-spacing:.2em;font-size:11.5px}
@@ -449,8 +435,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
     .rv,.split .w > span,.c .ph{opacity:1;transform:none;clip-path:none}
-    .lane .drive{transform:translate(calc(50vw - 60px),-50%) rotate(-90deg)}
-  }
+    }
 
 </style>
 </head>
@@ -518,7 +503,6 @@
   <section class="s hero" id="beginning" aria-label="The beginning">
     <div class="hero-bg" data-speed="0.28">
       <img class="on" src="img/IMG_8814.jpg" alt="" style="object-position:24% 50%">
-      <img src="img/IMG_8833.jpg" alt="" style="object-position:44% 50%" loading="lazy">
       <img src="img/IMG_8810.jpg" alt="" style="object-position:62% 50%" loading="lazy">
     </div>
     <div class="hero-in">
@@ -594,10 +578,6 @@
       <div class="c-q rv"><p>Side by side, <span>wherever the road leads.</span></p></div>
       <figure class="c c-c"><div class="ph"><img src="img/IMG_8822.jpg" alt="Walking hand in hand on the beach" data-speed="50" loading="lazy"></div><figcaption>Footprints in the sand</figcaption></figure>
       <figure class="c c-d"><div class="ph"><img src="img/IMG_8875.jpg" alt="Jeniffer smiling as Santhosh tucks her hair" data-speed="70" loading="lazy"></div></figure>
-      <figure class="c c-e"><div class="ph"><img src="img/IMG_8850.jpg" alt="Santhosh and Jeniffer among white pillars in traditional dress" data-speed="40" loading="lazy"></div><figcaption>Among old pillars</figcaption></figure>
-      <figure class="c c-f"><div class="ph"><img src="img/IMG_8883.jpg" alt="Embracing beneath a great tree" data-speed="60" loading="lazy"></div><figcaption>Under the great trees</figcaption></figure>
-      <figure class="c c-g"><div class="ph"><img src="img/IMG_8839.jpg" alt="On old stone steps before a red door" data-speed="50" loading="lazy"></div><figcaption>Before the red door</figcaption></figure>
-      <figure class="c c-h"><div class="ph"><img src="img/IMG_8823.jpg" alt="Holding hands in the shallow waves" data-speed="60" loading="lazy" style="object-position:50% 40%"></div></figure>
     </div>
   </section>
 
@@ -698,7 +678,6 @@
   </section>
 
   <footer class="road">
-    <div class="lane" aria-hidden="true"><img class="drive" src="img/couple-car.png" alt="" loading="lazy"></div>
     <button class="again" id="again" type="button">BACK TO THE BEGINNING</button>
   </footer>
 </main>
@@ -882,7 +861,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
   }), { rootMargin: '0px 0px -10% 0px', threshold: .12 });
-  $$('.rv, .split, .c, .lane', story).filter(el => !hero.contains(el)).forEach(el => io.observe(el));
+  $$('.rv, .split, .c', story).filter(el => !hero.contains(el)).forEach(el => io.observe(el));
 
   /* ================= 2. journey: the photo follows the step in the middle of the screen ================= */
   const jImgs = $$('.j-img'), jNum = $('#jNum'), ROMAN = ['I', 'II', 'III', 'IV'];
